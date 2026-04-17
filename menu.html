@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Spoon – Menu</title>
+
+<style>
+:root{
+  --accent:#8B4513;
+  --accent2:#ffdd9e;
+  --bg-light:#f5f3ef;
+  --card-light:#ffffffcc;
+  --card-dark:#1b1b1bcc;
+  --shadow-light:0 12px 40px rgba(0,0,0,0.15);
+  --shadow-dark:0 18px 50px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"Segoe UI",sans-serif;
+  background:var(--bg-light);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  color:#222;
+  transition:0.3s;
+}
+body.dark{
+  background:#121212;
+  color:#eee;
+}
+
+/* NAVBAR */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.35),rgba(0,0,0,0.15));
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+.brand{
+  color:var(--accent2);
+  font-weight:800;
+  font-size:22px;
+}
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  margin:0 15px;
+  opacity:.95;
+}
+#themeToggle{
+  background:var(--accent2);
+  color:#4b2e10;
+  padding:8px 16px;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* HEADER */
+.header{
+  padding-top:130px;
+  text-align:center;
+}
+.header h1{
+  font-size:46px;
+  margin-bottom:8px;
+}
+.header p{
+  opacity:.8;
+}
+
+/* GRID */
+.grid{
+  padding:50px 8vw;
+  display:grid;
+  gap:32px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  /* flex-grow:1; */
+}
+
+.card{
+  border-radius:18px;
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:0.4s;
+  transform:translateY(20px);
+  opacity:0;
+}
+.card.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+body:not(.dark) .card{
+  background:var(--card-light);
+  box-shadow:var(--shadow-light);
+}
+body.dark .card{
+  background:var(--card-dark);
+  box-shadow:var(--shadow-dark);
+}
+
+.card img{
+  height:200px;
+  width:100%;
+  object-fit:cover;
+}
+.card-body{
+  padding:20px;
+}
+.card-body h3{
+  font-size:22px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+.card-body p{
+  opacity:.8;
+}
+.price{
+  margin-top:10px;
+  font-weight:700;
+  color:var(--accent2);
+  font-size:18px;
+}
+
+/* FOOTER (STICKY) */
+.footer{
+  background:var(--accent);
+  padding:25px;
+  color:white;
+  text-align:center;
+  font-weight:600;
+  margin-top:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+<div class="brand">Golden Spoon</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order</a>
+    <a href="login.html">Login</a>
+  </div>
+  <button id="themeToggle">Dark Mode</button>
+</header>
+
+<section class="header">
+  <h1>Our Menu</h1>
+  <p>Premium homemade dishes crafted fresh every day.</p>
+</section>
+
+<section class="grid">
+
+  <div class="card fade"><img src="https://www.shutterstock.com/image-photo/punjabi-dal-tadka-indian-dish-600nw-1671115954.jpg"><div class="card-body"><h3>Dal Tadka</h3><p>Tempered with ghee & spices.</p><div class="price">₹120</div></div></div>
+  <div class="card fade"><img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2023/07/paneer-butter-masala-recipe.webp"><div class="card-body"><h3>Paneer Butter Masala</h3><p>Creamy buttery flavour.</p><div class="price">₹180</div></div></div>
+  <div class="card fade"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpY6Vjt8xmksn3J9yADjrkTQNnoSN41YBOQQ&s"><div class="card-body"><h3>Chicken Curry</h3><p>Home-style taste.</p><div class="price">₹220</div></div></div>
+  <div class="card fade"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgNwY0o2Q1-A6A4vW10e9m49Oew4y7uDXw5oWt5XSQL4QLHYYknsjp_eAciplcnbmiTOk&usqp=CAU"><div class="card-body"><h3>Veg Biryani</h3><p>Fragrant & flavorful.</p><div class="price">₹150</div></div></div>
+  <div class="card fade"><img src="https://i.ytimg.com/vi/IZxkioBfEKU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDherlLFdz2pKLCWw6zr6OJDfljXA"><div class="card-body"><h3>Masala Dosa</h3><p>Crispy South Indian classic.</p><div class="price">₹90</div></div></div>
+  <div class="card fade"><img src="https://www.jcookingodyssey.com/wp-content/uploads/2024/04/whole-wheat-roti-500x500.jpg"><div class="card-body"><h3>Chapati</h3><p>Soft whole-wheat rotis.</p><div class="price">₹10</div></div></div>
+
+</section>
+
+© 2026 Golden Spoon Restaurant
+
+<script>
+// Dark Mode Sync
+function applyTheme(){
+localStorage.getItem("gs-theme")==="dark"
+}
+applyTheme();
+document.getElementById("themeToggle").onclick=()=>{
+  document.body.classList.toggle("dark");
+localStorage.setItem("gs-theme",document.body.classList.contains("dark")?"dark":"light");
+};
+
+// Fade Animation
+const cards=document.querySelectorAll(".card");
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible");});
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+</script>
+
+</body>
+</html>

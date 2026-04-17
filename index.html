@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Golden Spoon — Home</title>
+<style>
+/* ---------- Base ---------- */
+:root{
+  --accent:#8B4513;
+  --accent-2:#ffdd9e;
+  --bg:#f5f3ef;
+  --card:#ffffff;
+  --glass: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background .35s,color .35s;
+}
+
+/* ---------- Dark mode (uses .dark on body) ---------- */
+body.dark{
+  --bg:#0f1113;
+  --card:#121416;
+  color:#e6e6e6;
+  background:#050505;
+}
+
+/* ---------- NAVBAR ---------- */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 36px;
+  z-index:1200;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.28), rgba(0,0,0,0.06));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.brand{font-weight:800;color:var(--accent-2);font-size:20px;letter-spacing:1px}
+.nav-links a{
+  margin:0 12px;color:#fff;text-decoration:none;font-weight:600;opacity:.95;
+}
+.nav-right{display:flex;gap:12px;align-items:center}
+.btn{
+  background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;border:none;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 18px rgba(75,46,16,0.12); transition:transform .18s, box-shadow .18s;
+}
+.btn:active{transform:translateY(2px)}
+.ghost{
+  background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:600;
+}
+
+/* ---------- HERO SLIDER (FULLSCREEN) ---------- */
+.hero-wrap{position:relative;height:100vh;overflow:hidden}
+.slider{
+  height:100%;display:flex;transition:transform .7s cubic-bezier(.22,.9,.29,1);
+  will-change:transform;
+}
+.slide{
+  min-width:100%;height:100%;position:relative;background-position:center;background-size:cover;display:flex;align-items:center;justify-content:center;
+}
+.hero-overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.45));
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:6;color:white;text-align:center;padding:24px;
+  transform:translateY(8px);opacity:0;animation:enter .9s forwards .25s;
+}
+.hero-content h1{font-size:64px;margin:0;letter-spacing:1px;font-weight:800}
+.hero-content p{margin-top:12px;font-size:20px;opacity:.95}
+
+/* slider controls */
+.slider-controls{position:absolute;left:18px;right:18px;bottom:26px;display:flex;justify-content:center;gap:12px;z-index:10}
+.ctrl-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.35);cursor:pointer;transition:transform .18s, background .18s}
+.ctrl-dot.active{background:var(--accent-2);transform:scale(1.25)}
+
+/* arrows */
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;border-radius:10px;background:rgba(0,0,0,0.35);
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;backdrop-filter:blur(6px);
+}
+.arrow.left{left:18px}
+.arrow.right{right:18px}
+.arrow:hover{transform:translateY(-50%) scale(1.05)}
+
+/* ---------- DISH CAROUSEL (CARD SLIDER) ---------- */
+.section{
+  padding:60px 8vw;
+}
+.section h2{font-size:28px;margin-bottom:8px}
+.section p{max-width:760px;margin:0 auto 28px auto;opacity:.85}
+
+/* card carousel container */
+.carousel-wrap{position:relative;margin-top:18px}
+.cards{
+  display:flex;gap:20px;transition:transform .6s cubic-bezier(.22,.9,.29,1);will-change:transform;
+}
+.card{
+  min-width:300px;max-width:320px;background:var(--card);border-radius:14px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(16,24,40,0.08);transition:transform .28s, box-shadow .28s;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(16,24,40,0.18)}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.card-title{font-weight:700;margin:0 0 6px}
+.card-desc{color: #555;font-size:14px;margin-bottom:10px}
+.card-meta{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;color:var(--accent)}
+
+/* carousel arrows */
+.c-arrow{position:absolute;top:45%;transform:translateY(-50%);width:46px;height:46px;border-radius:10px;background:rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.c-arrow.left{left:-10px}
+.c-arrow.right{right:-10px}
+
+/* responsive */
+@media (max-width:1024px){ .hero-content h1{font-size:48px} .card{min-width:260px} }
+@media (max-width:720px){ .nav{padding:12px 18px} .nav-links{display:none} .hero-content h1{font-size:34px} .card{min-width:220px} .card img{height:160px} }
+
+/* ---------- small animations ---------- */
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* fade-in on scroll helper */
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+/* button ripple */
+.btn.ripple{position:relative;overflow:hidden}
+.ripple-effect{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,0.35);animation:ripple .6s linear}
+@keyframes ripple{to{transform:scale(20);opacity:0}}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<header class="nav">
+<div class="brand">Golden Spoon</div>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order</a>
+    <a href="login.html">Login</a>
+  </nav>
+  <div class="nav-right">
+    <button class="ghost" onclick="location.href='menu.html'">Explore</button>
+    <button id="themeToggle" class="btn ripple">Dark Mode</button>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<main>
+  <section class="hero-wrap" aria-label="Hero">
+    <div id="slider" class="slider">
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+<h1>Golden Spoon</h1>
+          <p>Homestyle Indian food — fresh, comforting, unforgettable.</p>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url('https://mdaquest.org/wp-content/uploads/2023/02/TW-NUTR-iStock-1211604419.jpg')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Authentic Recipes</h1>
+          <p>Traditional spices, handcrafted daily.</p>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=1600&auto=format&fit=crop')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Made With Love</h1>
+          <p>Comfort food that feels like home.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow left" id="prevArrow" aria-label="Previous">&#10094;</div>
+    <div class="arrow right" id="nextArrow" aria-label="Next">&#10095;</div>
+
+    <div class="slider-controls" id="dots"></div>
+  </section>
+
+  <!-- DISH CAROUSEL -->
+  <section class="section">
+    <h2>Chef's Picks</h2>
+    <p>Hand-picked favourites from our kitchen — try them today.</p>
+
+    <div class="carousel-wrap fade-up" id="dishCarouselWrap">
+      <div class="c-arrow left" id="cPrev">&#10094;</div>
+      <div class="cards" id="cards">
+        <!-- cards (repeatable) -->
+        <article class="card">
+          <img src="https://www.shutterstock.com/image-photo/punjabi-dal-tadka-indian-dish-600nw-1671115954.jpg" alt="Dal Tadka">
+          <div class="card-body">
+            <h3 class="card-title">Dal Tadka</h3>
+            <p class="card-desc">Slow-cooked lentils tempered with ghee & spices.</p>
+            <div class="card-meta">
+              <div class="price">₹120</div>
+              <button class="btn ripple" onclick="ripple(this)">Order</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2023/07/paneer-butter-masala-recipe.webp" alt="Paneer Butter Masala">
+          <div class="card-body">
+            <h3 class="card-title">Paneer Butter Masala</h3>
+            <p class="card-desc">Soft paneer in a rich buttery tomato gravy.</p>
+            <div class="card-meta">
+              <div class="price">₹180</div>
+              <button class="btn ripple" onclick="ripple(this)">Order</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpY6Vjt8xmksn3J9yADjrkTQNnoSN41YBOQQ&s" alt="Chicken Curry">
+          <div class="card-body">
+            <h3 class="card-title">Chicken Curry</h3>
+            <p class="card-desc">Home-style curry with tender chicken pieces.</p>
+            <div class="card-meta">
+              <div class="price">₹220</div>
+              <button class="btn ripple" onclick="ripple(this)">Order</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgNwY0o2Q1-A6A4vW10e9m49Oew4y7uDXw5oWt5XSQL4QLHYYknsjp_eAciplcnbmiTOk&usqp=CAU" alt="Veg Biryani">
+          <div class="card-body">
+            <h3 class="card-title">Veg Biryani</h3>
+            <p class="card-desc">Fragrant basmati with mixed vegetables & raita.</p>
+            <div class="card-meta">
+              <div class="price">₹150</div>
+              <button class="btn ripple" onclick="ripple(this)">Order</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://i.ytimg.com/vi/IZxkioBfEKU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDherlLFdz2pKLCWw6zr6OJDfljXA" alt="Masala Dosa">
+          <div class="card-body">
+            <h3 class="card-title">Masala Dosa</h3>
+            <p class="card-desc">Crispy dosa with spiced potato filling & chutney.</p>
+            <div class="card-meta">
+              <div class="price">₹90</div>
+              <button class="btn ripple" onclick="ripple(this)">Order</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="c-arrow right" id="cNext">&#10095;</div>
+    </div>
+  </section>
+
+  <!-- SIMPLE FOOTER -->
+  <footer style="padding:28px 8vw;background:var(--accent);color:#fff;text-align:center;font-weight:600">
+© 2026 Golden Spoon Restaurant — Homemade Taste, Always.
+  </footer>
+</main>
+
+<script>
+/* ========== Theme persistence ========== */
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(){
+  if(localStorage.getItem('gs-theme')==='dark') document.body.classList.add('dark');
+  else document.body.classList.remove('dark');
+}
+applyTheme();
+themeToggle.addEventListener('click', ()=>{
+
+  document.body.classList.toggle('dark');
+
+  localStorage.setItem('gs-theme', document.body.classList.contains('dark')?'dark':'light');
+
+});
+
+/* ========== Hero slider ========== */
+const slider = document.getElementById('slider');
+const slides = slider.children;
+const dotsWrap = document.getElementById('dots');
+let current = 0, slideCount = slides.length, autoplayTimer;
+
+function createDots(){
+  for(let i=0;i<slideCount;i++){
+    const dot = document.createElement('div');
+    dot.className='ctrl-dot' + (i===0?' active':'');
+    dot.dataset.index = i;
+    dot.addEventListener('click', ()=> goTo(parseInt(dot.dataset.index)));
+    dotsWrap.appendChild(dot);
+  }
+}
+createDots();
+
+function updateDots(){
+  Array.from(dotsWrap.children).forEach((d,i)=> d.classList.toggle('active', i===current));
+}
+function goTo(i){
+  current = (i + slideCount) % slideCount;
+  slider.style.transform = `translateX(-${current * 100}%)`;
+  updateDots();
+  resetAutoplay();
+}
+document.getElementById('prevArrow').addEventListener('click', ()=> goTo(current-1));
+document.getElementById('nextArrow').addEventListener('click', ()=> goTo(current+1));
+
+function autoplay(){
+  autoplayTimer = setInterval(()=> goTo(current+1), 4500);
+}
+function resetAutoplay(){
+  clearInterval(autoplayTimer);
+  autoplay();
+}
+autoplay();
+
+/* ========== Dish carousel (cards) ========== */
+const cardsEl = document.getElementById('cards');
+const cPrev = document.getElementById('cPrev');
+const cNext = document.getElementById('cNext');
+let cardIndex = 0;
+function showCards(){
+  const cardWidth = cardsEl.querySelector('.card').getBoundingClientRect().width + 20; // including gap
+  const visible = Math.floor((window.innerWidth*0.84) / cardWidth);
+  const maxIndex = Math.max(0, cardsEl.children.length - visible);
+  cardIndex = Math.min(cardIndex, maxIndex);
+  cardsEl.style.transform = `translateX(-${cardIndex * cardWidth}px)`;
+}
+cPrev.addEventListener('click', ()=> { cardIndex = Math.max(0, cardIndex-1); showCards(); });
+cNext.addEventListener('click', ()=> { cardIndex = Math.min(cardIndex+1, cardsEl.children.length-1); showCards(); });
+window.addEventListener('resize', showCards);
+showCards();
+
+/* autoplay cards */
+let cardAuto = setInterval(()=> { cardIndex = (cardIndex + 1) % cardsEl.children.length; showCards(); }, 3500);
+cardsEl.addEventListener('mouseenter', ()=> clearInterval(cardAuto));
+cardsEl.addEventListener('mouseleave', ()=> cardAuto = setInterval(()=> { cardIndex = (cardIndex + 1) % cardsEl.children.length; showCards(); }, 3500));
+
+/* ========== Fade-in on scroll ========== */
+const fadeEls = document.querySelectorAll('.fade-up');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.18});
+fadeEls.forEach(el=> io.observe(el));
+
+/* ========== ripple helper ========== */
+function ripple(btn){
+  // create ripple circle
+  const r = document.createElement('span');
+  r.className = 'ripple-effect';
+  const rect = btn.getBoundingClientRect();
+  r.style.left = (event.clientX - rect.left) + 'px';
+  r.style.top = (event.clientY - rect.top) + 'px';
+  btn.appendChild(r);
+  setTimeout(()=> r.remove(), 600);
+}
+document.querySelectorAll('.btn.ripple').forEach(b=> b.addEventListener('click', (e)=>{/* ripple handled in onclick */}));
+
+// pause hero autoplay while user interacts
+['mouseenter','touchstart'].forEach(ev => {
+  slider.addEventListener(ev, ()=> clearInterval(autoplayTimer));
+});
+['mouseleave','touchend'].forEach(ev => {
+  slider.addEventListener(ev, ()=> autoplay());
+});
+</script>
+</body>
+</html>
